@@ -27,10 +27,20 @@ const ProtectedRoute = ({ children }) => {
     }
 
     if (!isAuthenticated) {
-        return <Navigate to={ROUTES.LOGIN} replace />
+        return <Navigate to={ROUTES.CATALOGO} replace />
     }
 
     return children
+}
+
+const CatalogRoute = () => {
+    const { isAuthenticated } = useAuth()
+
+    if (isAuthenticated) {
+        return <Navigate to={ROUTES.DASHBOARD} replace />
+    }
+
+    return <CatalogoView />
 }
 
 const GuestRoute = ({ children }) => {
@@ -62,7 +72,7 @@ function App() {
             <Navbar />
             <Routes>
                 <Route path="/" element={<HomeRoute />} />
-                <Route path={ROUTES.CATALOGO} element={<GuestRoute><CatalogoView /></GuestRoute>} />
+                <Route path={ROUTES.CATALOGO} element={<CatalogRoute />} />
                 <Route path={ROUTES.LOGIN} element={<GuestRoute><LoginView /></GuestRoute>} />
                 <Route path={ROUTES.REGISTER} element={<GuestRoute><RegisterView /></GuestRoute>} />
                 <Route path={ROUTES.TOURNAMENTS} element={<TournamentsView />} />
