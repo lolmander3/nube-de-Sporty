@@ -40,7 +40,7 @@ describe('Panel del estudiante', () => {
     cy.loginAsUser()
   })
 
-  it('muestra el catálogo con productos dentro de Mi Panel', () => {
+  it('muestra la portada completa y el catálogo de productos dentro de Mi Panel', () => {
     cy.intercept('GET', '**/api/products', {
       statusCode: 200,
       body: {
@@ -51,7 +51,11 @@ describe('Panel del estudiante', () => {
 
     cy.visit('/dashboard')
     cy.wait('@getStudentCatalog')
-    cy.get('.ph-catalog--embedded .ph-product-card')
+    cy.get('.public-home .ph-hero h1')
+      .should('contain.text', 'Forma tus campeones con Sporting')
+    cy.get('.public-home .ph-pillars-grid .ph-pillar-card').should('have.length', 4)
+    cy.get('.public-home .ph-highlights-grid .ph-highlight-card').should('have.length', 3)
+    cy.get('.public-home .ph-catalog .ph-product-card')
       .should('contain.text', 'Camiseta Sporting')
   })
 

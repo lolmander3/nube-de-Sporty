@@ -13,7 +13,7 @@ import ScheduleModel from '../../models/ScheduleModel';
 import PageHeader from '../ui/PageHeader';
 import Card from '../ui/Card';
 import DashboardStats from './DashboardStats';
-import ProductCatalog from '../public/ProductCatalog';
+import CatalogoView from '../public/CatalogoView';
 import {
     IconTrophy, IconClock, IconCheckCircle, IconCalendar, IconMapPin, IconChevronRight
 } from '../layouts/NavIcons';
@@ -408,7 +408,7 @@ const StudentDashboardView = ({ activeTab = 'dashboard' }) => {
                     <span className="badge-sporting badge-sporting-user">Estudiante</span>
                 </div>
             </Card>
-            <ProductCatalog embedded />
+            <CatalogoView />
         </div>
     );
 };
