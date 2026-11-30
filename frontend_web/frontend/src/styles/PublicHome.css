@@ -128,7 +128,14 @@
   justify-content: center;
 }
 
-.ph-hero-img,
+.ph-hero-img {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+  object-fit: contain;
+}
+
 .ph-hero-visual .about-image-placeholder {
   width: 100%;
   max-width: 420px;
@@ -572,7 +579,10 @@
     order: -1;
   }
 
-  .ph-hero-img,
+  .ph-hero-img {
+    max-width: 320px;
+  }
+
   .ph-hero-visual .about-image-placeholder {
     max-width: 320px;
     aspect-ratio: 16 / 10;
