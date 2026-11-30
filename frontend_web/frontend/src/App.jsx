@@ -1,5 +1,4 @@
 // src/App.jsx
-import { useEffect, useState } from 'react'
 import { Routes, Route, Navigate } from 'react-router-dom'
 import { ROUTES } from './config/routes'
 import LoginView from './views/auth/LoginView'
@@ -35,18 +34,7 @@ const ProtectedRoute = ({ children }) => {
 }
 
 const GuestRoute = ({ children }) => {
-    const { isAuthenticated, loading } = useAuth()
-    const [sessionChecked, setSessionChecked] = useState(false)
-
-    useEffect(() => {
-        if (!loading) {
-            setSessionChecked(true)
-        }
-    }, [loading])
-
-    if (!sessionChecked) {
-        return <LoadingSpinner />
-    }
+    const { isAuthenticated } = useAuth()
 
     return isAuthenticated
         ? <Navigate to={ROUTES.DASHBOARD} replace />
