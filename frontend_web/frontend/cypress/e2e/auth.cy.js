@@ -41,6 +41,16 @@ describe('Autenticación - HU01 y HU02', () => {
     cy.location('pathname').should('eq', '/dashboard')
   })
 
+  it('redirige al dashboard si una sesión activa intenta abrir login o registro', () => {
+    cy.loginAsAdmin()
+
+    cy.visit('/login')
+    cy.location('pathname').should('eq', '/dashboard')
+
+    cy.visit('/register')
+    cy.location('pathname').should('eq', '/dashboard')
+  })
+
   it('HU01 - rechaza credenciales inválidas', () => {
     cy.intercept('POST', '**/api/users/login', {
       statusCode: 401,

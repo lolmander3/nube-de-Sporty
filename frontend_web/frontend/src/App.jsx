@@ -1,4 +1,5 @@
 // src/App.jsx
+import { useEffect, useState } from 'react'
 import { Routes, Route, Navigate } from 'react-router-dom'
 import { ROUTES } from './config/routes'
 import LoginView from './views/auth/LoginView'
@@ -33,16 +34,23 @@ const ProtectedRoute = ({ children }) => {
     return children
 }
 
-const CatalogRoute = () => {
+const GuestRoute = ({ children }) => {
     const { isAuthenticated, loading } = useAuth()
+    const [sessionChecked, setSessionChecked] = useState(false)
 
-    if (loading) {
+    useEffect(() => {
+        if (!loading) {
+            setSessionChecked(true)
+        }
+    }, [loading])
+
+    if (!sessionChecked) {
         return <LoadingSpinner />
     }
 
     return isAuthenticated
         ? <Navigate to={ROUTES.DASHBOARD} replace />
-        : <CatalogoView />
+        : children
 }
 
 const HomeRoute = () => {
@@ -66,9 +74,9 @@ function App() {
             <Navbar />
             <Routes>
                 <Route path="/" element={<HomeRoute />} />
-                <Route path={ROUTES.CATALOGO} element={<CatalogRoute />} />
-                <Route path={ROUTES.LOGIN} element={<LoginView />} />
-                <Route path={ROUTES.REGISTER} element={<RegisterView />} />
+                <Route path={ROUTES.CATALOGO} element={<GuestRoute><CatalogoView /></GuestRoute>} />
+                <Route path={ROUTES.LOGIN} element={<GuestRoute><LoginView /></GuestRoute>} />
+                <Route path={ROUTES.REGISTER} element={<GuestRoute><RegisterView /></GuestRoute>} />
                 <Route path={ROUTES.TOURNAMENTS} element={<TournamentsView />} />
                 <Route path={ROUTES.TEAMS} element={<TeamsView />} />
                 <Route path={ROUTES.SCHEDULES} element={<SchedulesView />} />
