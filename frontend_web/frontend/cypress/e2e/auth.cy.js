@@ -31,6 +31,16 @@ describe('Autenticación - HU01 y HU02', () => {
     cy.window().its('localStorage.auth_token').should('be.a', 'string')
   })
 
+  it('redirige al dashboard si una sesión activa intenta abrir el catálogo o el inicio', () => {
+    cy.loginAsAdmin()
+
+    cy.visit('/catalogo')
+    cy.location('pathname').should('eq', '/dashboard')
+
+    cy.visit('/')
+    cy.location('pathname').should('eq', '/dashboard')
+  })
+
   it('HU01 - rechaza credenciales inválidas', () => {
     cy.intercept('POST', '**/api/users/login', {
       statusCode: 401,

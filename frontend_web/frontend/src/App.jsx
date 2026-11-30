@@ -33,6 +33,28 @@ const ProtectedRoute = ({ children }) => {
     return children
 }
 
+const CatalogRoute = () => {
+    const { isAuthenticated, loading } = useAuth()
+
+    if (loading) {
+        return <LoadingSpinner />
+    }
+
+    return isAuthenticated
+        ? <Navigate to={ROUTES.DASHBOARD} replace />
+        : <CatalogoView />
+}
+
+const HomeRoute = () => {
+    const { isAuthenticated, loading } = useAuth()
+
+    if (loading) {
+        return <LoadingSpinner />
+    }
+
+    return <Navigate to={isAuthenticated ? ROUTES.DASHBOARD : ROUTES.CATALOGO} replace />
+}
+
 // ============================================
 // COMPONENTE: APP
 // ============================================
@@ -43,8 +65,8 @@ function App() {
         <div style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh' }}>
             <Navbar />
             <Routes>
-                <Route path="/" element={<Navigate to={ROUTES.CATALOGO} replace />} />
-                <Route path={ROUTES.CATALOGO} element={<CatalogoView />} />
+                <Route path="/" element={<HomeRoute />} />
+                <Route path={ROUTES.CATALOGO} element={<CatalogRoute />} />
                 <Route path={ROUTES.LOGIN} element={<LoginView />} />
                 <Route path={ROUTES.REGISTER} element={<RegisterView />} />
                 <Route path={ROUTES.TOURNAMENTS} element={<TournamentsView />} />
