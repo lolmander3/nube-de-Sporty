@@ -24,13 +24,6 @@ const AboutImage = ({ src, alt, className = 'about-image' }) => {
   )
 }
 
-const STATS = [
-  { value: '01', label: 'Categorías por edad' },
-  { value: '02', label: 'Horarios semanales' },
-  { value: '03', label: 'Equipos y torneos' },
-  { value: '04', label: 'Catálogo digital' }
-]
-
 const PILLARS = [
   {
     title: 'Formación técnica',
@@ -110,20 +103,6 @@ const CatalogoView = () => {
           </div>
           <div className="ph-hero-visual anim-fade-up delay-1">
             <AboutImage src={img1} alt="Entrenamiento Sporting Club" className="ph-hero-img" />
-          </div>
-        </div>
-      </section>
-
-      {/* STATS STRIP */}
-      <section className="ph-stats">
-        <div className="ph-stats-inner ph-stats-inner--full">
-          <div className="ph-stats-grid">
-            {STATS.map((item) => (
-              <div key={item.value} className="ph-stat-item">
-                <span className="ph-stat-num">{item.value}</span>
-                <span className="ph-stat-label">{item.label}</span>
-              </div>
-            ))}
           </div>
         </div>
       </section>
