@@ -121,8 +121,7 @@ const ResetPasswordView = () => {
                 name="email"
                 value={form.email}
                 className="sporting-input"
-                readOnly
-                disabled={loading || resending}
+                disabled
                 autoComplete="email"
               />
             </div>

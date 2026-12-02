@@ -21,7 +21,7 @@ describe('Recuperación de contraseña por correo', () => {
     cy.location('pathname').should('eq', '/reset-password')
     cy.get('input[name="email"]')
       .should('have.value', email)
-      .and('have.prop', 'readOnly', true)
+      .and('be.disabled')
 
     cy.contains('button', '¿No recibiste el código? Reenviar').click()
     cy.wait('@requestRecovery').its('request.body.email').should('eq', email)
