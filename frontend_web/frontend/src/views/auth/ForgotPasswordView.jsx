@@ -8,7 +8,6 @@ const ForgotPasswordView = () => {
   const [email, setEmail] = useState('')
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
-  const [info, setInfo] = useState('')
   const navigate = useNavigate()
 
   const handleSubmit = async (e) => {
@@ -26,7 +25,6 @@ const ForgotPasswordView = () => {
 
     setLoading(true)
     setError('')
-    setInfo('')
 
     try {
       const result = await AuthModel.forgotPassword(value)
@@ -34,8 +32,8 @@ const ForgotPasswordView = () => {
         setError(result.error || 'No se pudo generar el código')
         return
       }
-      setInfo(result.message || 'Código generado correctamente')
       sessionStorage.setItem('sporting_reset_email', value)
+      navigate('/reset-password', { replace: true })
     } catch (err) {
       setError(err?.message || 'Error de conexión')
     } finally {
@@ -61,7 +59,6 @@ const ForgotPasswordView = () => {
           </div>
 
           {error && <AlertMessage type="error" message={error} onClose={() => setError('')} />}
-          {info && <AlertMessage type="success" message={info} onClose={() => setInfo('')} />}
 
           <form onSubmit={handleSubmit} className="login-form">
             <div className="form-group">
@@ -86,17 +83,6 @@ const ForgotPasswordView = () => {
               {loading ? 'Generando código...' : 'Generar código'}
             </button>
           </form>
-
-          {info && (
-            <button
-              type="button"
-              className="login-button sporting-login-btn"
-              style={{ marginTop: 10, background: '#5a0000' }}
-              onClick={() => navigate('/reset-password')}
-            >
-              Ingresar código de recuperación
-            </button>
-          )}
 
           <div className="login-footer sporting-footer">
             <p>

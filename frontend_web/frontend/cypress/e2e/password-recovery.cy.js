@@ -11,18 +11,20 @@ describe('Recuperación de contraseña por correo', () => {
     }).as('requestRecovery')
   })
 
-  it('solicita un código y permite abrir el formulario para ingresarlo', () => {
+  it('redirige al formulario, bloquea el correo y permite reenviar el código', () => {
     const email = 'usuario@sporting.test'
     cy.visit('/forgot-password')
     cy.get('input[name="email"]').type(email)
     cy.contains('button', 'Generar código').click()
 
     cy.wait('@requestRecovery').its('request.body.email').should('eq', email)
-    cy.get('.alert-success').should('contain.text', 'recibirás un código')
-    cy.get('body').should('not.contain.text', 'Código de recuperación (válido 15 min)')
-    cy.contains('button', 'Ingresar código de recuperación').click()
-
     cy.location('pathname').should('eq', '/reset-password')
-    cy.get('input[name="email"]').should('have.value', email)
+    cy.get('input[name="email"]')
+      .should('have.value', email)
+      .and('have.prop', 'readOnly', true)
+
+    cy.contains('button', '¿No recibiste el código? Reenviar').click()
+    cy.wait('@requestRecovery').its('request.body.email').should('eq', email)
+    cy.get('.alert-success').should('contain.text', 'recibirás un código')
   })
 })
