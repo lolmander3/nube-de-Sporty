@@ -1,36 +1,15 @@
-const nodemailer = require('nodemailer');
-
-const getTransporter = () => {
-    const host = process.env.SMTP_HOST;
-    const port = Number(process.env.SMTP_PORT || 587);
-    const user = process.env.SMTP_USER;
-    const pass = process.env.SMTP_PASS;
-
-    if (!host || !user || !pass || !Number.isInteger(port) || port <= 0) {
+const sendPasswordResetCode = async (email, code) => {
+    const apiKey = process.env.BREVO_API_KEY;
+    const from = process.env.MAIL_FROM;
+    if (!apiKey || !from) {
         throw new Error('El servicio de correo no está configurado');
     }
 
-    return nodemailer.createTransport({
-        host,
-        port,
-        secure: process.env.SMTP_SECURE === 'true' || port === 465,
-        auth: { user, pass }
-    });
-};
-
-const sendPasswordResetCode = async (email, code) => {
-    const from = process.env.MAIL_FROM || process.env.SMTP_USER;
-    if (!from) {
-        throw new Error('Falta configurar MAIL_FROM o SMTP_USER');
-    }
-
-    const transporter = getTransporter();
-    await transporter.sendMail({
-        from,
-        to: email,
+    const payload = {
+        sender: { email: from, name: 'Sporting Club' },
+        to: [{ email }],
         subject: 'Código para restablecer tu contraseña - Sporting Club',
-        text: `Tu código de recuperación es ${code}. Es válido por 15 minutos. Si no solicitaste este cambio, ignora este correo.`,
-        html: `
+        htmlContent: `
             <div style="font-family:Arial,sans-serif;color:#251818;max-width:560px;margin:0 auto;padding:24px">
                 <h1 style="color:#8b0000;font-size:22px">Restablece tu contraseña</h1>
                 <p>Usa este código para crear una nueva contraseña en Sporting Club:</p>
@@ -38,7 +17,31 @@ const sendPasswordResetCode = async (email, code) => {
                 <p>El código vence en 15 minutos. Si no solicitaste este cambio, puedes ignorar este mensaje.</p>
             </div>
         `
-    });
+    };
+
+    let response;
+    try {
+        response = await fetch('https://api.brevo.com/v3/smtp/email', {
+            method: 'POST',
+            headers: {
+                'api-key': apiKey,
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(payload)
+        });
+    } catch (error) {
+        console.error('Error de conexión con la API de Brevo:', error);
+        throw error;
+    }
+
+    if (!response.ok) {
+        const responseBody = await response.text();
+        console.error('Brevo rechazó el correo de recuperación:', {
+            status: response.status,
+            response: responseBody
+        });
+        throw new Error(`Brevo respondió con HTTP ${response.status}`);
+    }
 };
 
 module.exports = { sendPasswordResetCode };
