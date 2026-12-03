@@ -1,7 +1,7 @@
 const getGoogleAccessToken = async () => {
-    const clientId = process.env.GOOGLE_CLIENT_ID;
-    const clientSecret = process.env.GOOGLE_CLIENT_SECRET;
-    const refreshToken = process.env.GOOGLE_REFRESH_TOKEN;
+    const clientId = String(process.env.GMAIL_CLIENT_ID || '').trim();
+    const clientSecret = String(process.env.GMAIL_CLIENT_SECRET || '').trim();
+    const refreshToken = String(process.env.GMAIL_REFRESH_TOKEN || '').trim();
     if (!clientId || !clientSecret || !refreshToken) {
         throw new Error('La integración OAuth de Gmail no está configurada');
     }
@@ -42,7 +42,7 @@ const getGoogleAccessToken = async () => {
 const encodeMimeHeader = (value) => `=?UTF-8?B?${Buffer.from(value, 'utf8').toString('base64')}?=`;
 
 const sendPasswordResetCode = async (email, code) => {
-    const from = process.env.MAIL_FROM;
+    const from = String(process.env.MAIL_FROM || '').trim();
     if (!from || /[\r\n]/.test(from) || /[\r\n]/.test(email)) {
         throw new Error('El remitente o destinatario del correo no es válido');
     }
