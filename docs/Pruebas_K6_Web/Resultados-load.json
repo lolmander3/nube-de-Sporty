@@ -1,0 +1,192 @@
+{
+    "root_group": {
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {},
+        "checks": {
+            "web home returns HTTP 200": {
+                "name": "web home returns HTTP 200",
+                "path": "::web home returns HTTP 200",
+                "id": "6aef80510898ae6e0fb9a642eff4f873",
+                "passes": 20,
+                "fails": 0
+            },
+            "web home returns HTML": {
+                "name": "web home returns HTML",
+                "path": "::web home returns HTML",
+                "id": "b8378ea64460b5c6b5210b1ec69a09da",
+                "passes": 20,
+                "fails": 0
+            },
+            "home references built JavaScript and CSS": {
+                "id": "fd4cd486e0944bbad333820f37578bbe",
+                "passes": 20,
+                "fails": 0,
+                "name": "home references built JavaScript and CSS",
+                "path": "::home references built JavaScript and CSS"
+            },
+            "catalog SPA route returns HTTP 200": {
+                "name": "catalog SPA route returns HTTP 200",
+                "path": "::catalog SPA route returns HTTP 200",
+                "id": "4429412ee0c3d57fa3db968ac91e757a",
+                "passes": 20,
+                "fails": 0
+            },
+            "catalog SPA route returns HTML": {
+                "id": "7b06b77663d0971902f1ec5d66dee5b3",
+                "passes": 20,
+                "fails": 0,
+                "name": "catalog SPA route returns HTML",
+                "path": "::catalog SPA route returns HTML"
+            },
+            "built JavaScript asset returns HTTP 200": {
+                "name": "built JavaScript asset returns HTTP 200",
+                "path": "::built JavaScript asset returns HTTP 200",
+                "id": "346fc492e4c92afcda7a9fd4900a7ed0",
+                "passes": 20,
+                "fails": 0
+            },
+            "built JavaScript asset is non-empty": {
+                "name": "built JavaScript asset is non-empty",
+                "path": "::built JavaScript asset is non-empty",
+                "id": "6047e2ee2197097b455b1575558a7e87",
+                "passes": 20,
+                "fails": 0
+            },
+            "built CSS asset returns HTTP 200": {
+                "name": "built CSS asset returns HTTP 200",
+                "path": "::built CSS asset returns HTTP 200",
+                "id": "ae03c6c900f46483abc63ab234e89e3f",
+                "passes": 20,
+                "fails": 0
+            },
+            "built CSS asset is non-empty": {
+                "path": "::built CSS asset is non-empty",
+                "id": "09444b531d7a430777d80009aba92593",
+                "passes": 20,
+                "fails": 0,
+                "name": "built CSS asset is non-empty"
+            }
+        },
+        "name": ""
+    },
+    "metrics": {
+        "http_req_duration": {
+            "avg": 2.8347162499999996,
+            "min": 0.648,
+            "med": 2.7639,
+            "max": 6.2226,
+            "p(90)": 4.4781,
+            "p(95)": 4.665564999999999,
+            "thresholds": {
+                "p(95)<2000": false
+            }
+        },
+        "http_reqs": {
+            "count": 80,
+            "rate": 3.9795073478344953
+        },
+        "http_req_failed": {
+            "passes": 0,
+            "fails": 80,
+            "thresholds": {
+                "rate<0.01": false
+            },
+            "value": 0
+        },
+        "vus_max": {
+            "value": 2,
+            "min": 2,
+            "max": 2
+        },
+        "http_req_duration{expected_response:true}": {
+            "min": 0.648,
+            "med": 2.7639,
+            "max": 6.2226,
+            "p(90)": 4.4781,
+            "p(95)": 4.665564999999999,
+            "avg": 2.8347162499999996
+        },
+        "iteration_duration": {
+            "p(90)": 2013.27719,
+            "p(95)": 2014.5686,
+            "avg": 2010.2690449999998,
+            "min": 2007.6125,
+            "med": 2009.91805,
+            "max": 2014.5686
+        },
+        "http_req_blocked": {
+            "p(90)": 0,
+            "p(95)": 0.025299999999998563,
+            "avg": 0.0528575,
+            "min": 0,
+            "med": 0,
+            "max": 1.6006
+        },
+        "iterations": {
+            "rate": 0.9948768369586238,
+            "count": 20
+        },
+        "http_req_waiting": {
+            "p(90)": 3.22521,
+            "p(95)": 3.48214,
+            "avg": 2.1477449999999996,
+            "min": 0.5043,
+            "med": 2.18425,
+            "max": 3.5323
+        },
+        "http_req_receiving": {
+            "avg": 0.6817562499999997,
+            "min": 0,
+            "med": 0.50545,
+            "max": 3.6566,
+            "p(90)": 1.6328,
+            "p(95)": 1.978074999999999
+        },
+        "data_sent": {
+            "rate": 335.27349405505623,
+            "count": 6740
+        },
+        "checks": {
+            "passes": 180,
+            "fails": 0,
+            "thresholds": {
+                "rate==1": false
+            },
+            "value": 1
+        },
+        "http_req_connecting": {
+            "min": 0,
+            "med": 0,
+            "max": 1.6006,
+            "p(90)": 0,
+            "p(95)": 0.025299999999998563,
+            "avg": 0.0528575
+        },
+        "http_req_sending": {
+            "min": 0,
+            "med": 0,
+            "max": 0.4172,
+            "p(90)": 0,
+            "p(95)": 0,
+            "avg": 0.005215
+        },
+        "vus": {
+            "min": 2,
+            "max": 2,
+            "value": 2
+        },
+        "http_req_tls_handshaking": {
+            "max": 0,
+            "p(90)": 0,
+            "p(95)": 0,
+            "avg": 0,
+            "min": 0,
+            "med": 0
+        },
+        "data_received": {
+            "rate": 471027.42308857135,
+            "count": 9469060
+        }
+    }
+}

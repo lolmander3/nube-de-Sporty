@@ -1,0 +1,176 @@
+{
+    "metrics": {
+        "http_reqs": {
+            "rate": 37.70714182692988,
+            "count": 4
+        },
+        "checks": {
+            "passes": 9,
+            "fails": 0,
+            "thresholds": {
+                "rate==1": false
+            },
+            "value": 1
+        },
+        "http_req_waiting": {
+            "max": 18.8556,
+            "p(90)": 18.65769,
+            "p(95)": 18.756645,
+            "avg": 12.024575,
+            "min": 4.2694,
+            "med": 12.486650000000001
+        },
+        "http_req_sending": {
+            "avg": 0.49570000000000003,
+            "min": 0,
+            "med": 0.27485,
+            "max": 1.4331,
+            "p(90)": 1.1680800000000002,
+            "p(95)": 1.3005899999999997
+        },
+        "http_req_duration{expected_response:true}": {
+            "min": 4.8461,
+            "med": 15.34985,
+            "max": 21.7147,
+            "p(90)": 21.39472,
+            "p(95)": 21.55471,
+            "avg": 14.315125
+        },
+        "data_received": {
+            "count": 473453,
+            "rate": 4463139.854846357
+        },
+        "http_req_blocked": {
+            "p(90)": 11.296340000000002,
+            "p(95)": 13.477069999999994,
+            "avg": 4.19435,
+            "min": 0,
+            "med": 0.5598,
+            "max": 15.6578
+        },
+        "http_req_receiving": {
+            "avg": 1.79485,
+            "min": 0.5767,
+            "med": 1.8168,
+            "max": 2.9691,
+            "p(90)": 2.6307,
+            "p(95)": 2.7998999999999996
+        },
+        "iterations": {
+            "count": 1,
+            "rate": 9.42678545673247
+        },
+        "http_req_connecting": {
+            "max": 7.6429,
+            "p(90)": 5.685910000000002,
+            "p(95)": 6.664404999999998,
+            "avg": 2.190625,
+            "min": 0,
+            "med": 0.5598
+        },
+        "http_req_failed": {
+            "passes": 0,
+            "fails": 4,
+            "value": 0
+        },
+        "http_req_tls_handshaking": {
+            "avg": 0,
+            "min": 0,
+            "med": 0,
+            "max": 0,
+            "p(90)": 0,
+            "p(95)": 0
+        },
+        "data_sent": {
+            "count": 337,
+            "rate": 3176.826698918842
+        },
+        "http_req_duration": {
+            "p(95)": 21.55471,
+            "avg": 14.315125,
+            "min": 4.8461,
+            "med": 15.34985,
+            "max": 21.7147,
+            "p(90)": 21.39472
+        },
+        "iteration_duration": {
+            "max": 93.5011,
+            "p(90)": 93.5011,
+            "p(95)": 93.5011,
+            "avg": 93.5011,
+            "min": 93.5011,
+            "med": 93.5011
+        }
+    },
+    "root_group": {
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {},
+        "checks": {
+            "web home returns HTTP 200": {
+                "name": "web home returns HTTP 200",
+                "path": "::web home returns HTTP 200",
+                "id": "6aef80510898ae6e0fb9a642eff4f873",
+                "passes": 1,
+                "fails": 0
+            },
+            "web home returns HTML": {
+                "fails": 0,
+                "name": "web home returns HTML",
+                "path": "::web home returns HTML",
+                "id": "b8378ea64460b5c6b5210b1ec69a09da",
+                "passes": 1
+            },
+            "home references built JavaScript and CSS": {
+                "fails": 0,
+                "name": "home references built JavaScript and CSS",
+                "path": "::home references built JavaScript and CSS",
+                "id": "fd4cd486e0944bbad333820f37578bbe",
+                "passes": 1
+            },
+            "catalog SPA route returns HTTP 200": {
+                "name": "catalog SPA route returns HTTP 200",
+                "path": "::catalog SPA route returns HTTP 200",
+                "id": "4429412ee0c3d57fa3db968ac91e757a",
+                "passes": 1,
+                "fails": 0
+            },
+            "catalog SPA route returns HTML": {
+                "name": "catalog SPA route returns HTML",
+                "path": "::catalog SPA route returns HTML",
+                "id": "7b06b77663d0971902f1ec5d66dee5b3",
+                "passes": 1,
+                "fails": 0
+            },
+            "built JavaScript asset returns HTTP 200": {
+                "name": "built JavaScript asset returns HTTP 200",
+                "path": "::built JavaScript asset returns HTTP 200",
+                "id": "346fc492e4c92afcda7a9fd4900a7ed0",
+                "passes": 1,
+                "fails": 0
+            },
+            "built JavaScript asset is non-empty": {
+                "name": "built JavaScript asset is non-empty",
+                "path": "::built JavaScript asset is non-empty",
+                "id": "6047e2ee2197097b455b1575558a7e87",
+                "passes": 1,
+                "fails": 0
+            },
+            "built CSS asset returns HTTP 200": {
+                "name": "built CSS asset returns HTTP 200",
+                "path": "::built CSS asset returns HTTP 200",
+                "id": "ae03c6c900f46483abc63ab234e89e3f",
+                "passes": 1,
+                "fails": 0
+            },
+            "built CSS asset is non-empty": {
+                "fails": 0,
+                "name": "built CSS asset is non-empty",
+                "path": "::built CSS asset is non-empty",
+                "id": "09444b531d7a430777d80009aba92593",
+                "passes": 1
+            }
+        }
+    }
+}
