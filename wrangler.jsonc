@@ -1,0 +1,12 @@
+{
+  "name": "frontend-mob",
+  "compatibility_date": "2026-11-18",
+  "main": "./frontend_mobile/worker/index.js",
+  "build": {
+    "command": "npm --prefix frontend_mobile ci && npm --prefix frontend_mobile run build:web"
+  },
+  "assets": {
+    "directory": "./frontend_mobile/dist",
+    "binding": "ASSETS"
+  }
+}
