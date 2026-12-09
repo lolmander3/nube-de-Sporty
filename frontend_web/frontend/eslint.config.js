@@ -19,6 +19,14 @@ export default defineConfig([
     },
   },
   {
+    files: ['src/**/*.test.jsx', 'src/test/**/*.js'],
+    languageOptions: {
+      globals: {
+        ...globals.jest,
+      },
+    },
+  },
+  {
     files: ['**/*.{js,jsx}'],
     extends: [
       js.configs.recommended,
