@@ -90,6 +90,11 @@ const ReportsView = () => {
     }
   }
 
+  const handleBackToReports = () => {
+    setSelectedId(null)
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
   const selected = REPORTS.find((r) => r.id === selectedId) || null
   const selectedCount = selected ? counts[selected.id] || 0 : 0
   const selectedPct = totalRecords > 0 ? Math.round((selectedCount / totalRecords) * 100) : 0
@@ -98,14 +103,18 @@ const ReportsView = () => {
     const Icon = selected.icon
     return (
       <div className="rep-page">
+        <div className="rep-detail-backbar">
+          <Button
+            variant="secondary"
+            aria-label="Volver a la lista de reportes"
+            onClick={handleBackToReports}
+          >
+            ← Volver a reportes
+          </Button>
+        </div>
         <PageHeader
           title={selected.label}
           description="Detalle del reporte y descarga"
-          actions={
-            <Button variant="secondary" onClick={() => setSelectedId(null)}>
-              ← Volver
-            </Button>
-          }
         />
         {message && (
           <AlertMessage type={message.type} message={message.text} onClose={() => setMessage(null)} />

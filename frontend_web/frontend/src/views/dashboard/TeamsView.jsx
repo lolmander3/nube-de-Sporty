@@ -15,7 +15,7 @@ const toNumberId = (value) => Number(value)
 const TeamsView = () => {
     const [teams, setTeams] = useState([])
     const [students, setStudents] = useState([])
-    const [loading, setLoading] = useState(false)
+    const [loading, setLoading] = useState(true)
     const [message, setMessage] = useState(null)
     const [showForm, setShowForm] = useState(false)
     const [editingTeam, setEditingTeam] = useState(null)
@@ -23,22 +23,26 @@ const TeamsView = () => {
     const [studentSearch, setStudentSearch] = useState('')
 
     const loadData = async () => {
-        setLoading(true)
         const [teamsRes, studentsRes] = await Promise.all([
             TeamModel.getAllTeams(),
             StudentModel.getAllStudents()
         ])
         if (teamsRes.success) setTeams(teamsRes.data)
+        else {
+            setTeams(teamsRes.data || [])
+            setMessage({ type: 'error', text: teamsRes.error || 'No se pudieron cargar los equipos' })
+        }
         if (studentsRes.success) setStudents(studentsRes.data)
+        else setMessage({ type: 'error', text: studentsRes.error || 'No se pudieron cargar los estudiantes' })
         setLoading(false)
     }
 
     useEffect(() => {
-        loadData()
+        Promise.resolve().then(loadData)
     }, [])
 
     const studentsById = students.reduce((acc, s) => {
-        acc[toNumberId(s.id)] = s
+        acc[toNumberId(s.user_id)] = s
         return acc
     }, {})
 
@@ -106,6 +110,7 @@ const TeamsView = () => {
         if (result.success) {
             setMessage({ type: 'success', text: editingTeam ? 'Equipo actualizado exitosamente' : 'Equipo creado exitosamente' })
             closeForm()
+            setLoading(true)
             loadData()
         } else {
             setMessage({ type: 'error', text: result.message })
@@ -115,9 +120,14 @@ const TeamsView = () => {
 
     const handleDelete = async (team) => {
         if (window.confirm(`¿Eliminar el equipo "${team.name}"?`)) {
-            await TeamModel.deleteTeam(team.id)
-            setMessage({ type: 'success', text: 'Equipo eliminado' })
-            loadData()
+            const result = await TeamModel.deleteTeam(team.id)
+            if (result.success) {
+                setMessage({ type: 'success', text: 'Equipo eliminado' })
+                setLoading(true)
+                loadData()
+            } else {
+                setMessage({ type: 'error', text: result.message })
+            }
             setTimeout(() => setMessage(null), 3500)
         }
     }
@@ -189,13 +199,14 @@ const TeamsView = () => {
                                     </p>
                                 ) : (
                                     filteredStudents.map((s) => {
-                                        const checked = formData.studentIds.includes(s.id)
+                                        const studentId = toNumberId(s.user_id)
+                                        const checked = formData.studentIds.includes(studentId)
                                         return (
-                                            <label key={s.id} className={`team-student-item ${checked ? 'is-checked' : ''}`}>
+                                            <label key={s.user_id} className={`team-student-item ${checked ? 'is-checked' : ''}`}>
                                                 <input
                                                     type="checkbox"
                                                     checked={checked}
-                                                    onChange={() => toggleStudent(s.id)}
+                                                    onChange={() => toggleStudent(studentId)}
                                                 />
                                                 <span>
                                                     <strong>{s.name} {s.lastname}</strong>
