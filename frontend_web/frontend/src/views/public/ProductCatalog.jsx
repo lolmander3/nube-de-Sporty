@@ -56,9 +56,9 @@ const ProductCatalog = ({ embedded = false }) => {
                   <p>{product.descripcion || 'Sin descripción'}</p>
                   <div className="ph-product-footer">
                     <span className="ph-product-price">${product.precio}</span>
-                    <button type="button" className="ph-product-btn">
+                    <a className="ph-product-btn" href="https://web.whatsapp.com/">
                       Pedir por WhatsApp
-                    </button>
+                    </a>
                   </div>
                 </div>
               </article>

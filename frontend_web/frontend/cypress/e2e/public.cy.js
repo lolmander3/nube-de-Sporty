@@ -12,6 +12,8 @@ describe('Vistas públicas', () => {
     cy.get('.ph-hero h1').should('contain.text', 'Forma tus campeones con Sporting')
     cy.get('.ph-catalog').should('contain.text', 'Catálogo')
     cy.get('.ph-product-card').should('be.visible')
+    cy.get('.ph-product-btn')
+      .should('have.attr', 'href', 'https://web.whatsapp.com/')
     cy.get('.navbar').should('be.visible')
     cy.window().then((window) => {
       expect(window.localStorage.getItem('auth_token')).to.be.null
