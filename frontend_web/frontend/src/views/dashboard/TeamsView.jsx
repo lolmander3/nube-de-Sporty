@@ -26,36 +26,25 @@ const TeamsView = () => {
     const [studentCategoryFilter, setStudentCategoryFilter] = useState('')
 
     const loadData = async () => {
-        try {
-            const [teamsRes, studentsRes, categoriesRes] = await Promise.all([
-                TeamModel.getAllTeams(),
-                StudentModel.getAllStudents(),
-                CategoryModel.getAllCategories()
-            ])
-            if (teamsRes.success) setTeams(teamsRes.data)
-            else {
-                setTeams(teamsRes.data || [])
-                setMessage({ type: 'error', text: teamsRes.error || 'No se pudieron cargar los equipos' })
-            }
-            if (studentsRes.success) setStudents(studentsRes.data)
-            else setMessage({ type: 'error', text: studentsRes.error || 'No se pudieron cargar los estudiantes' })
-            if (categoriesRes.success) setCategories(categoriesRes.data)
-            else setMessage({ type: 'error', text: categoriesRes.error || 'No se pudieron cargar las categorías' })
-        } catch (loadError) {
-            setMessage({
-                type: 'error',
-                text: loadError?.message || 'No se pudieron cargar los datos de equipos'
-            })
-        } finally {
-            setLoading(false)
+        const [teamsRes, studentsRes, categoriesRes] = await Promise.all([
+            TeamModel.getAllTeams(),
+            StudentModel.getAllStudents(),
+            CategoryModel.getAllCategories()
+        ])
+        if (teamsRes.success) setTeams(teamsRes.data)
+        else {
+            setTeams(teamsRes.data || [])
+            setMessage({ type: 'error', text: teamsRes.error || 'No se pudieron cargar los equipos' })
         }
+        if (studentsRes.success) setStudents(studentsRes.data)
+        else setMessage({ type: 'error', text: studentsRes.error || 'No se pudieron cargar los estudiantes' })
+        if (categoriesRes.success) setCategories(categoriesRes.data)
+        else setMessage({ type: 'error', text: categoriesRes.error || 'No se pudieron cargar las categorías' })
+        setLoading(false)
     }
 
     useEffect(() => {
-        const timeoutId = window.setTimeout(() => {
-            void loadData()
-        }, 0)
-        return () => window.clearTimeout(timeoutId)
+        Promise.resolve().then(loadData)
     }, [])
 
     const studentsById = students.reduce((acc, s) => {
@@ -134,7 +123,7 @@ const TeamsView = () => {
             setMessage({ type: 'success', text: editingTeam ? 'Equipo actualizado exitosamente' : 'Equipo creado exitosamente' })
             closeForm()
             setLoading(true)
-            await loadData()
+            loadData()
         } else {
             setMessage({ type: 'error', text: result.message })
         }
@@ -147,7 +136,7 @@ const TeamsView = () => {
             if (result.success) {
                 setMessage({ type: 'success', text: 'Equipo eliminado' })
                 setLoading(true)
-                await loadData()
+                loadData()
             } else {
                 setMessage({ type: 'error', text: result.message })
             }
