@@ -9,16 +9,21 @@ const ProductCatalog = ({ embedded = false }) => {
 
   useEffect(() => {
     const fetchProducts = async () => {
-      const result = await ProductModel.getAllProducts()
-      if (result.success) {
-        setProducts(result.data)
-      } else {
-        setError('No se pudieron cargar los productos')
+      try {
+        const result = await ProductModel.getAllProducts()
+        if (result.success) {
+          setProducts(result.data)
+        } else {
+          setError('No se pudieron cargar los productos')
+        }
+      } catch (loadError) {
+        setError(loadError?.message || 'No se pudieron cargar los productos')
+      } finally {
+        setLoading(false)
       }
-      setLoading(false)
     }
 
-    fetchProducts()
+    void fetchProducts()
   }, [])
 
   return (

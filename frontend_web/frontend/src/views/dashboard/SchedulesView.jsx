@@ -20,7 +20,6 @@ const SchedulesView = () => {
   const [schedules, setSchedules] = useState([])
   const [categories, setCategories] = useState([])
   const [loading, setLoading] = useState(false)
-  const [error, setError] = useState(null)
   const [message, setMessage] = useState(null)
   const [showForm, setShowForm] = useState(false)
   const [filterCategory, setFilterCategory] = useState('')
@@ -33,23 +32,27 @@ const SchedulesView = () => {
   })
 
   const loadData = async () => {
-    setLoading(true)
-    const [schedulesRes, categoriesRes] = await Promise.all([
-      ScheduleModel.getAllSchedules(),
-      CategoryModel.getAllCategories()
-    ])
+    try {
+      setLoading(true)
+      const [schedulesRes, categoriesRes] = await Promise.all([
+        ScheduleModel.getAllSchedules(),
+        CategoryModel.getAllCategories()
+      ])
 
-    if (schedulesRes.success) setSchedules(schedulesRes.data)
-    if (categoriesRes.success) setCategories(categoriesRes.data)
-
-    if (!schedulesRes.success || !categoriesRes.success) {
-      setError('Error al cargar datos')
+      if (schedulesRes.success) setSchedules(schedulesRes.data)
+      if (categoriesRes.success) setCategories(categoriesRes.data)
+    } catch {
+      setMessage({ type: 'error', text: 'Error al cargar datos' })
+    } finally {
+      setLoading(false)
     }
-    setLoading(false)
   }
 
   useEffect(() => {
-    loadData()
+    const timeoutId = window.setTimeout(() => {
+      void loadData()
+    }, 0)
+    return () => window.clearTimeout(timeoutId)
   }, [])
 
   const handleChange = (e) => {
@@ -82,7 +85,7 @@ const SchedulesView = () => {
         end_time: '10:00'
       })
       if (formData.day_of_week) setSelectedDay(formData.day_of_week)
-      loadData()
+      void loadData()
     } else {
       setMessage({ type: 'error', text: result.error })
     }
@@ -95,7 +98,7 @@ const SchedulesView = () => {
       const result = await ScheduleModel.deleteSchedule(id)
       if (result.success) {
         setMessage({ type: 'success', text: 'Horario eliminado' })
-        loadData()
+        void loadData()
       } else {
         setMessage({ type: 'error', text: result.error })
       }

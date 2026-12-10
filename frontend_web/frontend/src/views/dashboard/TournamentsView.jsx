@@ -27,30 +27,38 @@ const TournamentsView = () => {
   const [enrollment, setEnrollment] = useState({ tournamentId: '', teamId: '' });
 
   const loadInitialData = async () => {
-    const [teamsRes, categoriesRes] = await Promise.all([
-      TeamModel.getAllTeams(),
-      CategoryModel.getAllCategories()
-    ]);
+    try {
+      const [teamsRes, categoriesRes] = await Promise.all([
+        TeamModel.getAllTeams(),
+        CategoryModel.getAllCategories()
+      ]);
 
-    setTeams(teamsRes.data || []);
-    if (!teamsRes.success) setError(teamsRes.error || 'No se pudieron cargar los equipos');
-    if (categoriesRes.success) setCategories(categoriesRes.data);
-    else setError(categoriesRes.error || 'No se pudieron cargar las categorías');
+      setTeams(teamsRes.data || []);
+      if (!teamsRes.success) setError(teamsRes.error || 'No se pudieron cargar los equipos');
+      if (categoriesRes.success) setCategories(categoriesRes.data);
+      else setError(categoriesRes.error || 'No se pudieron cargar las categorías');
 
-    TournamentController.getTournaments(
-      (data) => {
-        setTournaments(data);
-        setLoading(false);
-      },
-      (err) => {
-        setError(err);
-        setLoading(false);
-      }
-    );
+      await TournamentController.getTournaments(
+        (data) => {
+          setTournaments(data);
+          setLoading(false);
+        },
+        (err) => {
+          setError(err);
+          setLoading(false);
+        }
+      );
+    } catch (loadError) {
+      setError(loadError?.message || 'No se pudieron cargar los datos de torneos');
+      setLoading(false);
+    }
   };
 
   useEffect(() => {
-    Promise.resolve().then(loadInitialData);
+    const timeoutId = window.setTimeout(() => {
+      void loadInitialData();
+    }, 0);
+    return () => window.clearTimeout(timeoutId);
   }, []);
 
   const handleCreateTournament = (e) => {
@@ -70,7 +78,7 @@ const TournamentsView = () => {
       setError('La hora de finalización debe ser posterior a la hora de inicio');
       return;
     }
-    TournamentController.create(
+    void TournamentController.create(
       {
         ...newTournament,
         name: newTournament.name.trim(),
@@ -89,7 +97,7 @@ const TournamentsView = () => {
           location: ''
         });
         setLoading(true);
-        loadInitialData();
+        void loadInitialData();
       },
       (err) => setError(err)
     );
@@ -102,14 +110,14 @@ const TournamentsView = () => {
       return;
     }
 
-    TournamentController.registerTeam(
+    void TournamentController.registerTeam(
       enrollment.tournamentId,
       enrollment.teamId,
       () => {
         setMessage('Equipo inscrito exitosamente en el torneo');
         setEnrollment({ tournamentId: '', teamId: '' });
         setLoading(true);
-        loadInitialData();
+        void loadInitialData();
       },
       (err) => setError(err)
     );
@@ -118,13 +126,13 @@ const TournamentsView = () => {
   const handleRemoveTeam = (tournament, team) => {
     if (!window.confirm(`¿Quitar al equipo "${team.name}" de "${tournament.name}"?`)) return;
 
-    TournamentController.removeTeam(
+    void TournamentController.removeTeam(
       tournament.id,
       team.id,
       () => {
         setMessage(`Equipo "${team.name}" retirado del torneo`);
         setLoading(true);
-        loadInitialData();
+        void loadInitialData();
       },
       (err) => setError(err)
     );
@@ -135,12 +143,12 @@ const TournamentsView = () => {
       `¿Eliminar permanentemente el torneo "${tournament.name}" y sus inscripciones de equipos?`
     )) return;
 
-    TournamentController.deleteTournament(
+    void TournamentController.deleteTournament(
       tournament.id,
       () => {
         setMessage(`Torneo "${tournament.name}" eliminado`);
         setLoading(true);
-        loadInitialData();
+        void loadInitialData();
       },
       (err) => setError(err)
     );

@@ -60,34 +60,37 @@ const DashboardView = () => {
 
   useEffect(() => {
     const loadOverview = async () => {
-      setOverviewLoading(true)
-      const [studentsRes, tournamentsRes, productsRes, categoriesRes, schedulesRes, teamsRes] =
-        await Promise.all([
-          StudentModel.getAllStudents(),
-          TournamentModel.getAllTournaments(),
-          ProductModel.getAllProducts(),
-          CategoryModel.getAllCategories(),
-          ScheduleModel.getAllSchedules(),
-          TeamModel.getAllTeams()
-        ])
+      try {
+        setOverviewLoading(true)
+        const [studentsRes, tournamentsRes, productsRes, categoriesRes, schedulesRes, teamsRes] =
+          await Promise.all([
+            StudentModel.getAllStudents(),
+            TournamentModel.getAllTournaments(),
+            ProductModel.getAllProducts(),
+            CategoryModel.getAllCategories(),
+            ScheduleModel.getAllSchedules(),
+            TeamModel.getAllTeams()
+          ])
 
-      const tournaments = tournamentsRes.success ? tournamentsRes.data : []
+        const tournaments = tournamentsRes.success ? tournamentsRes.data : []
 
-      setOverview({
-        students: studentsRes.success ? studentsRes.data.length : 0,
-        tournaments: tournaments.length,
-        activeTournaments: tournaments.filter(
-          (t) => (t.status || 'Activo') === 'Activo'
-        ).length,
-        products: productsRes.success ? productsRes.data.length : 0,
-        categories: categoriesRes.success ? categoriesRes.data.length : 0,
-        schedules: schedulesRes.success ? schedulesRes.data.length : 0,
-        teams: teamsRes.success ? teamsRes.data.length : 0
-      })
-      setOverviewLoading(false)
+        setOverview({
+          students: studentsRes.success ? studentsRes.data.length : 0,
+          tournaments: tournaments.length,
+          activeTournaments: tournaments.filter(
+            (t) => (t.status || 'Activo') === 'Activo'
+          ).length,
+          products: productsRes.success ? productsRes.data.length : 0,
+          categories: categoriesRes.success ? categoriesRes.data.length : 0,
+          schedules: schedulesRes.success ? schedulesRes.data.length : 0,
+          teams: teamsRes.success ? teamsRes.data.length : 0
+        })
+      } finally {
+        setOverviewLoading(false)
+      }
     }
 
-    loadOverview()
+    void loadOverview()
   }, [])
 
   const handleLogout = async () => {
@@ -110,6 +113,11 @@ const DashboardView = () => {
     [overview]
   )
 
+  const maxMetric = useMemo(() => {
+    const vals = METRIC_META.map((m) => overview[m.key] || 0)
+    return Math.max(...vals, 1)
+  }, [overview])
+
   if (!currentUser) {
     return (
       <div style={{ padding: '32px 20px' }}>
@@ -125,11 +133,6 @@ const DashboardView = () => {
       </div>
     )
   }
-
-  const maxMetric = useMemo(() => {
-    const vals = METRIC_META.map((m) => overview[m.key] || 0)
-    return Math.max(...vals, 1)
-  }, [overview])
 
   if (currentUser?.role === 'user') {
     return (
