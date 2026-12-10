@@ -57,11 +57,13 @@ const DashboardView = () => {
     teams: 0
   })
   const [overviewLoading, setOverviewLoading] = useState(true)
+  const [overviewError, setOverviewError] = useState(null)
 
   useEffect(() => {
     const loadOverview = async () => {
       try {
         setOverviewLoading(true)
+        setOverviewError(null)
         const [studentsRes, tournamentsRes, productsRes, categoriesRes, schedulesRes, teamsRes] =
           await Promise.all([
             StudentModel.getAllStudents(),
@@ -85,6 +87,8 @@ const DashboardView = () => {
           schedules: schedulesRes.success ? schedulesRes.data.length : 0,
           teams: teamsRes.success ? teamsRes.data.length : 0
         })
+      } catch (loadError) {
+        setOverviewError(loadError?.message || 'No se pudo cargar el resumen del sistema')
       } finally {
         setOverviewLoading(false)
       }
@@ -156,6 +160,14 @@ const DashboardView = () => {
         }`}
         description="Panel de administración de Sporting Club"
       />
+
+      {overviewError && (
+        <AlertMessage
+          type="error"
+          message={overviewError}
+          onClose={() => setOverviewError(null)}
+        />
+      )}
 
       <div className="dash-chart-panel">
         <div className="dash-chart-header">

@@ -69,4 +69,12 @@ describe('TeamsView', () => {
     expect(screen.getByText('DOC101 · Categoría 2015')).toBeVisible()
     expect(screen.queryByText('Luis Gomez')).not.toBeInTheDocument()
   })
+
+  it('muestra un error si falla la carga inicial de equipos', async () => {
+    TeamModel.getAllTeams.mockRejectedValue(new Error('Error de conexión'))
+
+    render(<TeamsView />)
+
+    expect(await screen.findByText('Error de conexión')).toBeVisible()
+  })
 })
