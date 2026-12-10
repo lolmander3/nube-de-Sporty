@@ -30,6 +30,19 @@ class TournamentController {
     }
   }
 
+  static async deleteTournament(tournamentId, onSuccess, onError) {
+    const id = Number(tournamentId)
+    if (!Number.isSafeInteger(id) || id <= 0) {
+      return onError('No se pudo identificar el torneo')
+    }
+    const res = await TournamentModel.deleteTournament(id)
+    if (res.success) {
+      onSuccess(res.data)
+    } else {
+      onError(res.message)
+    }
+  }
+
   static async registerTeam(tournamentId, teamId, onSuccess, onError) {
     if (!tournamentId || !teamId) {
       return onError('Seleccione un torneo y un equipo');

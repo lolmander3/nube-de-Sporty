@@ -61,6 +61,7 @@ const API_CONFIG = {
         // ============================================
         TOURNAMENTS: '/tournaments',
         TOURNAMENT_CREATE: '/tournaments/create',
+        TOURNAMENT_DELETE: '/tournaments/:id',
         TOURNAMENT_TEAM_REGISTER: '/tournaments/:id/teams',
         TOURNAMENT_TEAM_REMOVE: '/tournaments/:id/teams/:teamId',
         TOURNAMENT_GENERATE_TEAMS: '/tournaments/generate-teams',

@@ -25,6 +25,16 @@ class TournamentModel {
     }
   }
 
+  static async deleteTournament(tournamentId) {
+    try {
+      const endpoint = API_CONFIG.ENDPOINTS.TOURNAMENT_DELETE.replace(':id', tournamentId)
+      const response = await httpService.delete(endpoint, true)
+      return { success: true, data: response.data || response }
+    } catch (error) {
+      return { success: false, message: error.message || 'Error al eliminar el torneo' }
+    }
+  }
+
   static async addTeamToTournament(tournamentId, teamId) {
     try {
       const endpoint = API_CONFIG.ENDPOINTS.TOURNAMENT_TEAM_REGISTER.replace(':id', tournamentId)

@@ -2,6 +2,7 @@
 import React, { useState, useEffect } from 'react'
 import StudentModel from '../../models/StudentModel'
 import TeamModel from '../../models/TeamModel'
+import CategoryModel from '../../models/CategoryModel'
 import AlertMessage from '../common/AlertMessage'
 import PageHeader from '../ui/PageHeader'
 import Card from '../ui/Card'
@@ -9,23 +10,26 @@ import Button from '../ui/Button'
 
 const MIN_MEMBERS = 4
 
-const emptyForm = { name: '', description: '', studentIds: [] }
+const emptyForm = { name: '', category_id: '', description: '', studentIds: [] }
 const toNumberId = (value) => Number(value)
 
 const TeamsView = () => {
     const [teams, setTeams] = useState([])
     const [students, setStudents] = useState([])
+    const [categories, setCategories] = useState([])
     const [loading, setLoading] = useState(true)
     const [message, setMessage] = useState(null)
     const [showForm, setShowForm] = useState(false)
     const [editingTeam, setEditingTeam] = useState(null)
     const [formData, setFormData] = useState(emptyForm)
     const [studentSearch, setStudentSearch] = useState('')
+    const [studentCategoryFilter, setStudentCategoryFilter] = useState('')
 
     const loadData = async () => {
-        const [teamsRes, studentsRes] = await Promise.all([
+        const [teamsRes, studentsRes, categoriesRes] = await Promise.all([
             TeamModel.getAllTeams(),
-            StudentModel.getAllStudents()
+            StudentModel.getAllStudents(),
+            CategoryModel.getAllCategories()
         ])
         if (teamsRes.success) setTeams(teamsRes.data)
         else {
@@ -34,6 +38,8 @@ const TeamsView = () => {
         }
         if (studentsRes.success) setStudents(studentsRes.data)
         else setMessage({ type: 'error', text: studentsRes.error || 'No se pudieron cargar los estudiantes' })
+        if (categoriesRes.success) setCategories(categoriesRes.data)
+        else setMessage({ type: 'error', text: categoriesRes.error || 'No se pudieron cargar las categorías' })
         setLoading(false)
     }
 
@@ -63,6 +69,7 @@ const TeamsView = () => {
         setEditingTeam(null)
         setFormData(emptyForm)
         setStudentSearch('')
+        setStudentCategoryFilter('')
         setShowForm(true)
     }
 
@@ -70,10 +77,12 @@ const TeamsView = () => {
         setEditingTeam(team)
         setFormData({
             name: team.name,
+            category_id: team.category_id || '',
             description: team.description,
             studentIds: Array.isArray(team.studentIds) ? team.studentIds.map((id) => toNumberId(id)) : []
         })
         setStudentSearch('')
+        setStudentCategoryFilter('')
         setShowForm(true)
     }
 
@@ -81,6 +90,8 @@ const TeamsView = () => {
         setShowForm(false)
         setEditingTeam(null)
         setFormData(emptyForm)
+        setStudentSearch('')
+        setStudentCategoryFilter('')
     }
 
     const handleSubmit = async (e) => {
@@ -99,6 +110,7 @@ const TeamsView = () => {
 
         const payload = {
             name: formData.name.trim(),
+            category_id: formData.category_id ? Number(formData.category_id) : null,
             description: formData.description.trim(),
             studentIds: [...new Set(formData.studentIds.map((id) => toNumberId(id)))]
         }
@@ -133,12 +145,15 @@ const TeamsView = () => {
     }
 
     const filteredStudents = students.filter(s => {
-        const term = studentSearch.toLowerCase()
-        return (
+        const term = studentSearch.trim().toLowerCase()
+        const matchesSearch = (
             s.name?.toLowerCase().includes(term) ||
             s.lastname?.toLowerCase().includes(term) ||
             s.document?.includes(term)
         )
+        const matchesCategory = !studentCategoryFilter ||
+            Number(s.category_id) === Number(studentCategoryFilter)
+        return matchesSearch && matchesCategory
     })
 
     return (
@@ -170,6 +185,21 @@ const TeamsView = () => {
                                 {!formData.name.trim() && formData.name.length > 0 && <small className="field-error-message">El nombre no puede contener solo espacios.</small>}
                             </div>
                             <div className="ui-field">
+                                <label htmlFor="team-category">Categoría del equipo (opcional)</label>
+                                <select
+                                    id="team-category"
+                                    value={formData.category_id}
+                                    onChange={(e) => setFormData({ ...formData, category_id: e.target.value })}
+                                >
+                                    <option value="">Sin categoría</option>
+                                    {categories.map((category) => (
+                                        <option key={category.id} value={category.id}>
+                                            {category.description || 'Categoría'} ({category.category_year})
+                                        </option>
+                                    ))}
+                                </select>
+                            </div>
+                            <div className="ui-field">
                                 <label>Descripción</label>
                                 <input
                                     type="text"
@@ -192,6 +222,21 @@ const TeamsView = () => {
                                 placeholder="Buscar por nombre o documento..."
                                 style={{ marginBottom: '10px' }}
                             />
+                            <div className="ui-field">
+                                <label htmlFor="student-category-filter">Filtrar por categoría (opcional)</label>
+                                <select
+                                    id="student-category-filter"
+                                    value={studentCategoryFilter}
+                                    onChange={(e) => setStudentCategoryFilter(e.target.value)}
+                                >
+                                    <option value="">Todas las categorías</option>
+                                    {categories.map((category) => (
+                                        <option key={category.id} value={category.id}>
+                                            {category.description || 'Categoría'} ({category.category_year})
+                                        </option>
+                                    ))}
+                                </select>
+                            </div>
                             <div className="team-student-picker">
                                 {filteredStudents.length === 0 ? (
                                     <p style={{ color: 'var(--sporting-text-muted)', fontSize: '13.5px', padding: '10px' }}>
@@ -210,7 +255,9 @@ const TeamsView = () => {
                                                 />
                                                 <span>
                                                     <strong>{s.name} {s.lastname}</strong>
-                                                    <small>{s.document}</small>
+                                                    <small>
+                                                        {s.document} · {s.category_year ? `Categoría ${s.category_year}` : 'Sin categoría'}
+                                                    </small>
                                                 </span>
                                             </label>
                                         )
@@ -236,7 +283,12 @@ const TeamsView = () => {
                         {teams.map((team) => (
                             <div key={team.id} className="ui-card">
                                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '10px', marginBottom: '8px' }}>
-                                    <h3 className="ui-card-title" style={{ margin: 0 }}>{team.name}</h3>
+                                    <h3 className="ui-card-title" style={{ margin: 0 }}>
+                                        {team.name}
+                                        <small style={{ display: 'block', marginTop: '4px', color: 'var(--sporting-text-muted)', fontWeight: 500 }}>
+                                            {team.category_name ? `Categoría ${team.category_name}` : 'Sin categoría'}
+                                        </small>
+                                    </h3>
                                     <span className="badge-sporting badge-sporting-admin">
                                         {team.studentIds.length} integrantes
                                     </span>

@@ -130,6 +130,22 @@ const TournamentsView = () => {
     );
   };
 
+  const handleDeleteTournament = (tournament) => {
+    if (!window.confirm(
+      `¿Eliminar permanentemente el torneo "${tournament.name}" y sus inscripciones de equipos?`
+    )) return;
+
+    TournamentController.deleteTournament(
+      tournament.id,
+      () => {
+        setMessage(`Torneo "${tournament.name}" eliminado`);
+        setLoading(true);
+        loadInitialData();
+      },
+      (err) => setError(err)
+    );
+  };
+
   const activeTournaments = tournaments.filter((t) => (t.status || 'Activo') === 'Activo').length;
 
   return (
@@ -288,9 +304,20 @@ const TournamentsView = () => {
                 display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px'
               }}>
                 <span style={{ fontWeight: 600, fontSize: '15px' }}>{tournament.name}</span>
-                <span className="badge-sporting" style={{ background: 'rgba(255,255,255,0.2)' }}>
-                  {tournament.category || 'Sin categoría'}
-                </span>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                  <span className="badge-sporting" style={{ background: 'rgba(255,255,255,0.2)' }}>
+                    {tournament.category || 'Sin categoría'}
+                  </span>
+                  <Button
+                    type="button"
+                    variant="danger"
+                    aria-label={`Eliminar torneo ${tournament.name}`}
+                    onClick={() => handleDeleteTournament(tournament)}
+                    style={{ background: '#fff', color: 'var(--sporting-red)', padding: '7px 10px' }}
+                  >
+                    Eliminar
+                  </Button>
+                </div>
               </div>
               <div style={{ padding: '16px' }}>
                 <div style={{ marginBottom: '12px', color: 'var(--sporting-text-muted)', fontSize: '13px' }}>
